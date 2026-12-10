@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #111111;
+  --color-offwhite: #F4F4EF;
+  --color-lime-acid: #B7D400;
+  --color-lime-hover: #CBEB00;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F4EF;
+    color: #111111;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes showreelProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-reel-progress {
+  transform-origin: left center;
+  animation: showreelProgress 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reel-progress {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+}
