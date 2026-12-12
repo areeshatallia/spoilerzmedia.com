@@ -16,11 +16,11 @@ interface ContactSectionProps {
 }
 
 const SERVICE_OPTIONS = [
-  'AI Ad (Demo Video — 15 seconds · PKR 1,999)',
-  'Commercial AI Ad (Starter — 25 seconds · PKR 2,999)',
-  'Commercial AI Ad (Growth — 40 seconds · PKR 4,999)',
-  'Commercial AI Ad (Pro — 1 minute · PKR 5,999)',
-  'Social Media Post Design (Per post · PKR 499)',
+  'AI Ad (Demo Video — 15 seconds)',
+  'Commercial AI Ad (Starter — 25 seconds)',
+  'Commercial AI Ad (Growth — 40 seconds)',
+  'Commercial AI Ad (Pro — 1 minute)',
+  'Social Media Post Design (Campaign Creative)',
   'Combined Growth Package (Posts + Reels + AI Ads)',
   'AI Ads',
   'Video Production & Reels',
@@ -150,7 +150,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 </h3>
 
                 <p className="text-sm sm:text-base text-[#111111]/75 leading-relaxed">
-                  Send this summary directly to our Islamabad desk via WhatsApp or email for an immediate response.
+                  Send this summary directly to our global studio desk via WhatsApp or email for an immediate response.
                 </p>
 
                 <div className="rounded-lg bg-[#F4F4EF] border border-black/8 p-4 text-sm space-y-1.5">
@@ -245,7 +245,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       id="enquiry-phone"
                       type="tel"
                       required
-                      placeholder="0300 1234567"
+                      placeholder="+92 313 0500606"
                       value={values.phone}
                       onChange={(e) =>
                         setValues((prev) => ({ ...prev, phone: e.target.value }))
@@ -310,7 +310,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   <textarea
                     id="enquiry-message"
                     rows={4}
-                    placeholder="Tell us about your product, location (e.g. F-10, D-17, Bahria Town), and target launch date..."
+                    placeholder="Tell us about your brand, deliverables, and target launch timeline..."
                     value={values.message}
                     onChange={(e) =>
                       setValues((prev) => ({ ...prev, message: e.target.value }))
@@ -423,10 +423,10 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-base sm:text-lg text-[#F4F4EF]">
-                      {AGENCY_CONTACT.addressLine1}
+                      Islamabad Studio HQ
                     </h3>
                     <p className="text-xs sm:text-sm text-[#F4F4EF]/70 mt-0.5">
-                      {AGENCY_CONTACT.addressLine2}
+                      Working Globally · Full-Service Creative Hub
                     </p>
                   </div>
                 </div>

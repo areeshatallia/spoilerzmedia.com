@@ -32,7 +32,7 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
               <p className="text-xs sm:text-sm font-medium tracking-wide text-[#B7D400] mb-4">
-                Islamabad &amp; Rawalpindi · One-Window Creative Agency
+                One-Window Solution Creative Agency Based in Islamabad, Working Globally.
               </p>
 
               <h1 className="font-display font-bold text-[clamp(2.25rem,4.5vw,3.85rem)] leading-[1.08] tracking-tight text-[#F4F4EF] [text-wrap:balance] max-w-2xl">
@@ -40,7 +40,7 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-[#F4F4EF]/80 leading-relaxed max-w-xl">
-                Video production, AI commercial ads, reels, design, printing, and web development—built under one roof for shops, restaurants, brands, and startups.
+                Video production, AI commercial ads, reels, design, printing, and web development—built under one roof for ambitious brands, startups, and businesses worldwide.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -68,11 +68,11 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
             </div>
 
             <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#F4F4EF]/70">
-              <span>Office 123, J7 Building, D-17/2 Islamabad</span>
+              <span>Headquartered in Islamabad · Working Globally</span>
               <span aria-hidden="true" className="text-white/25">
                 ·
               </span>
-              <span>AI Ads from PKR 1,999</span>
+              <span>48h Turnaround · Built for Scale</span>
               <span aria-hidden="true" className="text-white/25">
                 ·
               </span>
@@ -188,27 +188,27 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
         {/* Full-Width 4-Column Studio Strip Below Hero Split */}
         <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
-            <p className="text-xs text-[#F4F4EF]/55">Turnaround</p>
-            <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF] tabular-nums">
-              48–72 Hours for AI Ads
+            <p className="text-xs text-[#F4F4EF]/55">Reach</p>
+            <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF]">
+              Headquartered in Islamabad · Working Globally
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#F4F4EF]/55">Coverage</p>
-            <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF]">
-              Islamabad &amp; Rawalpindi
+            <p className="text-xs text-[#F4F4EF]/55">Velocity</p>
+            <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF] tabular-nums">
+              48h Turnaround · Built for Scale
             </p>
           </div>
           <div>
             <p className="text-xs text-[#F4F4EF]/55">Capabilities</p>
             <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF]">
-              Video, Print &amp; Web
+              Video, AI Ads, Print &amp; Web
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#F4F4EF]/55">Payment Terms</p>
-            <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF] tabular-nums">
-              50% Advance · 50% Final
+            <p className="text-xs text-[#F4F4EF]/55">Engagement</p>
+            <p className="mt-1 font-display font-semibold text-base sm:text-lg text-[#F4F4EF]">
+              Custom-Scoped Global Quotes
             </p>
           </div>
         </div>

@@ -14,12 +14,12 @@ export function Testimonials() {
               Client Testimonials
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#111111] [text-wrap:balance]">
-              Trusted by restaurants, shops, and founders across the Twin Cities
+              Trusted by ambitious brands, hospitality groups, and founders worldwide
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#111111]/70 max-w-sm">
-            Measured results from local businesses who switched to our one-window video, design, and print workflow.
+            Measured outcomes from businesses that switched to our one-window video, AI ad, and brand production workflow.
           </p>
         </div>
 

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { PACKAGES, buildWhatsAppUrl } from '../data/agencyData';
 
@@ -7,56 +6,28 @@ interface PackagesProps {
 }
 
 export function Packages({ onBookPackage }: PackagesProps) {
-  const [startingFromMode, setStartingFromMode] = useState(true);
-
   return (
     <section id="packages" className="py-16 sm:py-24 bg-[#F4F4EF] border-b border-black/8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-medium text-[#111111]/60 mb-2">
-              Transparent PKR Pricing
+              Custom-Scoped Campaign Tiers
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#111111] [text-wrap:balance]">
-              Simple production packages ready to book
+              Production packages tailored to your global growth stage
             </h2>
           </div>
 
-          <div
-            role="group"
-            aria-label="Pricing display mode"
-            className="inline-flex items-center p-1 bg-black/6 rounded-lg self-start md:self-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setStartingFromMode(true)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                startingFromMode
-                  ? 'bg-[#111111] text-[#F4F4EF]'
-                  : 'text-[#111111]/70 hover:text-[#111111]'
-              }`}
-            >
-              Starting From
-            </button>
-            <button
-              type="button"
-              onClick={() => setStartingFromMode(false)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                !startingFromMode
-                  ? 'bg-[#111111] text-[#F4F4EF]'
-                  : 'text-[#111111]/70 hover:text-[#111111]'
-              }`}
-            >
-              Fixed Rates
-            </button>
-          </div>
+          <p className="text-sm sm:text-base text-[#111111]/70 max-w-sm">
+            Select a duration or deliverable tier below to receive a tailored custom quote within hours.
+          </p>
         </div>
 
-        {/* 5 Pricing Cards */}
+        {/* 5 Package Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {PACKAGES.map((pkg) => {
-            const formattedPrice = pkg.pricePkr.toLocaleString('en-PK');
-            const bookingLabel = `${pkg.name} (${pkg.duration} — PKR ${formattedPrice})`;
+            const bookingLabel = `${pkg.name} (${pkg.duration})`;
 
             return (
               <div
@@ -88,17 +59,15 @@ export function Packages({ onBookPackage }: PackagesProps) {
                   </h3>
 
                   <div className="mt-4">
-                    {startingFromMode && (
-                      <span
-                        className={`block text-xs font-medium mb-0.5 ${
-                          pkg.highlighted ? 'text-[#F4F4EF]/65' : 'text-[#111111]/55'
-                        }`}
-                      >
-                        Starting From
-                      </span>
-                    )}
-                    <span className="font-display font-extrabold text-3xl tracking-tight tabular-nums">
-                      PKR {formattedPrice}
+                    <span
+                      className={`block text-xs font-medium mb-0.5 ${
+                        pkg.highlighted ? 'text-[#F4F4EF]/65' : 'text-[#111111]/55'
+                      }`}
+                    >
+                      {pkg.scopeLabel}
+                    </span>
+                    <span className="font-display font-extrabold text-2xl sm:text-[1.7rem] tracking-tight">
+                      Tailored Quote
                     </span>
                   </div>
 
@@ -140,13 +109,13 @@ export function Packages({ onBookPackage }: PackagesProps) {
                         : 'bg-[#111111] text-[#F4F4EF] hover:bg-[#262626]'
                     }`}
                   >
-                    <span>Book Now</span>
+                    <span>Get Custom Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <a
                     href={buildWhatsAppUrl(
-                      `Hi The Spoilers Media! I'd like to book the ${bookingLabel} package.`
+                      `Hi The Spoilers Media! I'd like a custom quote for the ${bookingLabel} package.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -157,7 +126,7 @@ export function Packages({ onBookPackage }: PackagesProps) {
                     }`}
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Or Book on WhatsApp</span>
+                    <span>Or Message on WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -175,7 +144,7 @@ export function Packages({ onBookPackage }: PackagesProps) {
               Combined Growth Packages (Posts + Reels + AI Ads)
             </h3>
             <p className="mt-2.5 text-sm sm:text-base text-[#F4F4EF]/80 leading-relaxed">
-              Need a full monthly content engine for your restaurant, clinic, or retail brand in Islamabad or Rawalpindi? Combine feed posts, on-location reels, AI ads, and storefront printing into one discounted bundle.
+              Need a full monthly content engine for your brand, hospitality group, or startup? Combine feed posts, reels, AI ads, branding, and web assets into one scalable custom retainer.
             </p>
           </div>
 

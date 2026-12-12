@@ -3,9 +3,9 @@ import { AGENCY_CONTACT, PROCESS_STEPS } from '../data/agencyData';
 
 const WHY_CHOOSE_POINTS = [
   'Single team for reels, AI ads, design, printing, and web',
-  'Consistent brand identity from Instagram feed to storefront panaflex',
-  'Fast 48–72h AI commercial delivery with transparent PKR rates',
-  'Dedicated studio office in J7 Building, D-17/2 for in-person meetings',
+  'Consistent brand identity from social feeds to physical packaging',
+  'Fast 48–72h AI commercial delivery built for global scale',
+  'Headquartered in Islamabad with seamless worldwide remote collaboration',
 ];
 
 export function ProcessAndAbout() {
@@ -77,10 +77,10 @@ export function ProcessAndAbout() {
               About Us &amp; Why Choose {AGENCY_CONTACT.legalName}
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#F4F4EF] [text-wrap:balance]">
-              One-window creative partner eliminating the vendor runaround in Islamabad &amp; Rawalpindi
+              A one-window global creative partner eliminating disconnected vendor handoffs
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#F4F4EF]/80 leading-relaxed max-w-2xl">
-              Instead of chasing separate freelance videographers, designers, Saddar printers, and web developers, our in-house team at Office No. 123, J7 Building (MVHS D-17/2) handles your entire campaign under one roof—keeping your visuals sharp, fast, and aligned across every screen and storefront.
+              Instead of managing separate videographers, AI ad creators, graphic designers, print production teams, and web developers, our in-house studio handles your entire campaign under one roof—keeping your visuals sharp, fast, and aligned across every digital and physical touchpoint worldwide.
             </p>
 
             <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#F4F4EF]/85">
@@ -113,9 +113,9 @@ export function ProcessAndAbout() {
               </p>
             </div>
             <div className="col-span-2 rounded-lg bg-[#1A1A17] border border-white/10 p-4 sm:p-5">
-              <p className="text-xs text-[#F4F4EF]/60">Islamabad Studio Address</p>
+              <p className="text-xs text-[#F4F4EF]/60">Headquarters &amp; Reach</p>
               <p className="mt-1 font-display font-semibold text-sm sm:text-base text-[#F4F4EF]">
-                {AGENCY_CONTACT.fullAddress}
+                Headquartered in Islamabad · Working Globally
               </p>
             </div>
           </div>

@@ -28,7 +28,7 @@ export function Navbar() {
       {/* Sleek Non-Sticky Top Announcement Bar */}
       <div className="bg-[#B7D400] text-[#111111] py-2 px-4 text-center text-xs sm:text-sm font-semibold tracking-tight">
         <p className="max-w-6xl mx-auto truncate">
-          One-Window Creative &amp; AI Ad Studio in Islamabad &amp; Rawalpindi — 48h Ad Turnaround
+          Global One-Window Creative &amp; AI Ad Studio — 48h Ad Turnaround
         </p>
       </div>
 

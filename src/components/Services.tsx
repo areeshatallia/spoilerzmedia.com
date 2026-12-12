@@ -46,7 +46,7 @@ export function Services({ onSelectService }: ServicesProps) {
           </div>
 
           <p className="text-sm sm:text-base text-[#111111]/70 max-w-sm">
-            No juggling five freelancers. Script, shoot, design, print, and web delivery come from one studio in D-17/2, Islamabad.
+            No juggling five disconnected freelancers. Script, video, AI ads, design, print, and web delivery—executed under one roof for global brands.
           </p>
         </div>
 
