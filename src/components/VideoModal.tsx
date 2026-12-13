@@ -93,10 +93,10 @@ export function VideoModal({ video, onClose, onBookSimilar }: VideoModalProps) {
                   <Video className="w-5 h-5 text-[#B7D400]" />
                 </div>
                 <p className="text-sm font-medium text-[#F4F4EF]">
-                  Video source loading from {activeSrc}
+                  Video stream unavailable right now
                 </p>
                 <p className="text-xs text-[#F4F4EF]/60 max-w-sm mx-auto">
-                  Ensure the MP4 file is placed in <code className="text-[#B7D400]">public{video.videoSrc}</code> to stream playback with audio.
+                  Tap &ldquo;Book Similar Style&rdquo; below to request this reel directly from our studio.
                 </p>
               </div>
             ) : (
