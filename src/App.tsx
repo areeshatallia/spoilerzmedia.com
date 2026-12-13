@@ -8,10 +8,13 @@ import { Portfolio } from './components/Portfolio';
 import { ProcessAndAbout } from './components/ProcessAndAbout';
 import { Services } from './components/Services';
 import { Testimonials } from './components/Testimonials';
+import { VideoModal, type VideoModalPayload } from './components/VideoModal';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
+import type { HeroReelFrame, PortfolioItem } from './data/agencyData';
 
 export default function App() {
   const [preselectedService, setPreselectedService] = useState('');
+  const [activeVideo, setActiveVideo] = useState<VideoModalPayload | null>(null);
 
   const scrollToSection = (selector: string) => {
     const target = document.querySelector(selector);
@@ -33,6 +36,28 @@ export default function App() {
     }, 350);
   };
 
+  const handleOpenHeroReel = (frame: HeroReelFrame) => {
+    setActiveVideo({
+      title: frame.title,
+      subtitle: `${frame.label} · ${frame.location}`,
+      videoSrc: frame.videoSrc,
+      videoFallbacks: frame.videoFallbacks,
+      outcome: frame.outcome,
+      formatLabel: frame.category,
+    });
+  };
+
+  const handleOpenPortfolioVideo = (item: PortfolioItem) => {
+    if (!item.videoSrc) return;
+    setActiveVideo({
+      title: item.title,
+      subtitle: `${item.client} · ${item.location} · ${item.duration}`,
+      videoSrc: item.videoSrc,
+      outcome: item.outcome,
+      formatLabel: item.format,
+    });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F4EF] text-[#111111]">
       <Navbar />
@@ -41,10 +66,14 @@ export default function App() {
         <Hero
           onGetQuote={() => handleSelectAndScrollToQuote()}
           onExplorePortfolio={() => scrollToSection('#portfolio')}
+          onOpenReelModal={handleOpenHeroReel}
         />
         <Services onSelectService={handleSelectAndScrollToQuote} />
         <Packages onBookPackage={handleSelectAndScrollToQuote} />
-        <Portfolio onBookSimilar={handleSelectAndScrollToQuote} />
+        <Portfolio
+          onBookSimilar={handleSelectAndScrollToQuote}
+          onOpenVideo={handleOpenPortfolioVideo}
+        />
         <Testimonials />
         <ProcessAndAbout />
         <ContactSection preselectedService={preselectedService} />
@@ -52,6 +81,12 @@ export default function App() {
 
       <Footer />
       <WhatsAppFloat />
+
+      <VideoModal
+        video={activeVideo}
+        onClose={() => setActiveVideo(null)}
+        onBookSimilar={handleSelectAndScrollToQuote}
+      />
     </div>
   );
 }

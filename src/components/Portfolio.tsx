@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Pause, Play, X } from 'lucide-react';
+import { ArrowRight, Play, X } from 'lucide-react';
 import {
   PORTFOLIO_ITEMS,
   type PortfolioCategory,
@@ -8,6 +8,7 @@ import {
 
 interface PortfolioProps {
   onBookSimilar: (projectTitle: string) => void;
+  onOpenVideo: (item: PortfolioItem) => void;
 }
 
 const CATEGORIES: PortfolioCategory[] = [
@@ -17,39 +18,33 @@ const CATEGORIES: PortfolioCategory[] = [
   'Posters/Design',
 ];
 
-export function Portfolio({ onBookSimilar }: PortfolioProps) {
+export function Portfolio({ onBookSimilar, onOpenVideo }: PortfolioProps) {
   const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>('All');
-  const [activeItem, setActiveItem] = useState<PortfolioItem | null>(null);
+  const [activeKitItem, setActiveKitItem] = useState<PortfolioItem | null>(null);
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
-  const [isPlayingModal, setIsPlayingModal] = useState(false);
+  const [failedThumbnails, setFailedThumbnails] = useState<Record<string, boolean>>({});
 
   const visibleItems =
     selectedCategory === 'All'
       ? PORTFOLIO_ITEMS
       : PORTFOLIO_ITEMS.filter((item) => item.category === selectedCategory);
 
-  const openItemPreview = (item: PortfolioItem) => {
-    setActiveItem(item);
+  const handleCardClick = (item: PortfolioItem) => {
+    if (item.isVideo && item.videoSrc) {
+      onOpenVideo(item);
+      return;
+    }
+    setActiveKitItem(item);
     setActiveSceneIndex(0);
-    setIsPlayingModal(item.isVideo);
   };
 
-  const closeModal = () => {
-    setActiveItem(null);
-    setIsPlayingModal(false);
+  const closeKitModal = () => {
+    setActiveKitItem(null);
   };
-
-  useEffect(() => {
-    if (!activeItem || !isPlayingModal) return;
-    const timer = window.setInterval(() => {
-      setActiveSceneIndex((prev) => (prev + 1) % activeItem.scenes.length);
-    }, 2800);
-    return () => window.clearInterval(timer);
-  }, [activeItem, isPlayingModal]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') closeKitModal();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -96,98 +91,127 @@ export function Portfolio({ onBookSimilar }: PortfolioProps) {
           </div>
         </div>
 
-        {/* 8-Item Responsive Grid — Tap-to-Play, zero heavy autoplay */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {visibleItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => openItemPreview(item)}
-              className="group text-left rounded-xl overflow-hidden border border-white/12 bg-[#191916] hover:border-[#B7D400]/70 transition-colors duration-150 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B7D400]"
-            >
-              {/* Poster Visual Frame */}
-              <div
-                className="relative aspect-[4/5] w-full p-5 flex flex-col justify-between overflow-hidden"
-                style={{ backgroundColor: item.palette.bg }}
+        {/* 9-Item Responsive Grid — Tap-to-Play, zero heavy autoplay */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {visibleItems.map((item) => {
+            const showVideoThumb =
+              item.isVideo && item.videoSrc && !failedThumbnails[item.id];
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleCardClick(item)}
+                className="group text-left rounded-xl overflow-hidden border border-white/12 bg-[#191916] hover:border-[#B7D400]/70 transition-colors duration-150 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B7D400]"
               >
+                {/* Poster / Lightweight Video Frame */}
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-30"
-                  style={{
-                    backgroundImage: `radial-gradient(circle at 80% 20%, ${item.palette.accent}33, transparent 55%)`,
-                  }}
-                />
-
-                {/* Top Unboxed Metadata */}
-                <div className="relative z-10 flex items-center justify-between gap-2 text-xs">
-                  <span style={{ color: item.palette.ink }} className="opacity-75 truncate">
-                    {item.category} · {item.duration}
-                  </span>
-
-                  {item.isVideo && (
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#B7D400] text-[#111111] group-hover:scale-105 transition-transform duration-150 shrink-0">
-                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                    </span>
+                  className="relative aspect-[4/5] w-full p-5 flex flex-col justify-between overflow-hidden"
+                  style={{ backgroundColor: item.palette.bg }}
+                >
+                  {showVideoThumb && (
+                    <>
+                      <video
+                        src={`${item.videoSrc}#t=0.1`}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        onError={() =>
+                          setFailedThumbnails((prev) => ({
+                            ...prev,
+                            [item.id]: true,
+                          }))
+                        }
+                        className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-75 transition-opacity duration-200 pointer-events-none"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 to-[#111111]/70"
+                      />
+                    </>
                   )}
+
+                  {!showVideoThumb && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-30"
+                      style={{
+                        backgroundImage: `radial-gradient(circle at 80% 20%, ${item.palette.accent}33, transparent 55%)`,
+                      }}
+                    />
+                  )}
+
+                  {/* Top Unboxed Metadata */}
+                  <div className="relative z-10 flex items-center justify-between gap-2 text-xs">
+                    <span style={{ color: item.palette.ink }} className="opacity-80 truncate">
+                      {item.category} · {item.duration}
+                    </span>
+
+                    {item.isVideo && (
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#B7D400] text-[#111111] group-hover:scale-105 transition-transform duration-150 shrink-0">
+                        <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Editorial Poster Centerpiece */}
+                  <div className="relative z-10 my-auto py-4">
+                    <div
+                      className="w-8 h-0.5 mb-3"
+                      style={{ backgroundColor: item.palette.accent }}
+                    />
+                    <p
+                      className="text-xs font-medium mb-1 opacity-80"
+                      style={{ color: item.palette.ink }}
+                    >
+                      {item.client}
+                    </p>
+                    <h3
+                      className="font-display font-bold text-xl leading-snug tracking-tight [text-wrap:balance]"
+                      style={{ color: item.palette.ink }}
+                    >
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  {/* Bottom Format & Tap Hint */}
+                  <div className="relative z-10 pt-3 border-t border-current/15 flex items-center justify-between gap-2 text-xs">
+                    <span
+                      className="opacity-75 truncate"
+                      style={{ color: item.palette.ink }}
+                    >
+                      {item.format}
+                    </span>
+                    <span
+                      className="font-semibold shrink-0"
+                      style={{ color: item.palette.accent }}
+                    >
+                      {item.isVideo ? 'Tap to Play' : 'View Kit'}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Editorial Poster Centerpiece */}
-                <div className="relative z-10 my-auto py-4">
-                  <div
-                    className="w-8 h-0.5 mb-3"
-                    style={{ backgroundColor: item.palette.accent }}
-                  />
-                  <p
-                    className="text-xs font-medium mb-1 opacity-75"
-                    style={{ color: item.palette.ink }}
-                  >
-                    {item.client}
+                {/* Outcome Caption Bar */}
+                <div className="p-4 bg-[#191916] border-t border-white/10">
+                  <p className="text-xs text-[#F4F4EF]/60">{item.location}</p>
+                  <p className="mt-1 text-sm font-medium text-[#F4F4EF] line-clamp-2">
+                    {item.outcome}
                   </p>
-                  <h3
-                    className="font-display font-bold text-xl leading-snug tracking-tight [text-wrap:balance]"
-                    style={{ color: item.palette.ink }}
-                  >
-                    {item.title}
-                  </h3>
                 </div>
-
-                {/* Bottom Format & Tap Hint */}
-                <div className="relative z-10 pt-3 border-t border-current/12 flex items-center justify-between gap-2 text-xs">
-                  <span
-                    className="opacity-70 truncate"
-                    style={{ color: item.palette.ink }}
-                  >
-                    {item.format}
-                  </span>
-                  <span
-                    className="font-semibold shrink-0"
-                    style={{ color: item.palette.accent }}
-                  >
-                    {item.isVideo ? 'Tap to Play' : 'View Kit'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Outcome Caption Bar */}
-              <div className="p-4 bg-[#191916] border-t border-white/10">
-                <p className="text-xs text-[#F4F4EF]/60">{item.location}</p>
-                <p className="mt-1 text-sm font-medium text-[#F4F4EF] line-clamp-2">
-                  {item.outcome}
-                </p>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Tap-to-Play Interactive Reel & Case Preview Modal */}
-      {activeItem && (
+      {/* Posters/Design Kit Storyboard Modal (unchanged for non-video items) */}
+      {activeKitItem && (
         <div
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="portfolio-modal-title"
-          onClick={closeModal}
+          onClick={closeKitModal}
         >
           <div
             className="w-full max-w-2xl rounded-xl bg-[#181815] border border-white/15 text-[#F4F4EF] overflow-hidden"
@@ -197,19 +221,19 @@ export function Portfolio({ onBookSimilar }: PortfolioProps) {
             <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs text-[#B7D400]">
-                  {activeItem.client} · {activeItem.location}
+                  {activeKitItem.client} · {activeKitItem.location}
                 </p>
                 <h3
                   id="portfolio-modal-title"
                   className="font-display font-bold text-lg sm:text-xl text-[#F4F4EF]"
                 >
-                  {activeItem.title}
+                  {activeKitItem.title}
                 </h3>
               </div>
 
               <button
                 type="button"
-                onClick={closeModal}
+                onClick={closeKitModal}
                 aria-label="Close preview"
                 className="w-10 h-10 rounded-md inline-flex items-center justify-center text-[#F4F4EF]/75 hover:text-[#F4F4EF] hover:bg-white/10 transition-colors cursor-pointer"
               >
@@ -217,52 +241,31 @@ export function Portfolio({ onBookSimilar }: PortfolioProps) {
               </button>
             </div>
 
-            {/* Interactive Storyboard Player Stage */}
+            {/* Interactive Storyboard Stage */}
             <div className="p-5 sm:p-6 space-y-5">
               <div className="rounded-lg bg-[#111111] border border-white/10 p-5 sm:p-6 min-h-[220px] flex flex-col justify-between">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-xs font-medium text-[#B7D400] tabular-nums">
-                    {activeItem.scenes[activeSceneIndex].timecode}
+                    {activeKitItem.scenes[activeSceneIndex].timecode}
                   </span>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsPlayingModal((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-white/10 hover:bg-white/15 text-[#F4F4EF] transition-colors cursor-pointer"
-                  >
-                    {isPlayingModal ? (
-                      <>
-                        <Pause className="w-3.5 h-3.5 text-[#B7D400]" />
-                        <span>Pause Preview</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5 text-[#B7D400]" />
-                        <span>Play Sequence</span>
-                      </>
-                    )}
-                  </button>
                 </div>
 
                 <div className="my-5">
                   <p className="text-xs text-[#F4F4EF]/55 mb-1">
-                    Scene Focus: {activeItem.scenes[activeSceneIndex].visualFocus}
+                    Deliverable Focus: {activeKitItem.scenes[activeSceneIndex].visualFocus}
                   </p>
                   <p className="font-display font-bold text-xl sm:text-2xl text-[#F4F4EF] [text-wrap:balance]">
-                    {activeItem.scenes[activeSceneIndex].caption}
+                    {activeKitItem.scenes[activeSceneIndex].caption}
                   </p>
                 </div>
 
                 {/* Scene Stepper */}
                 <div className="grid grid-cols-3 gap-2">
-                  {activeItem.scenes.map((scene, idx) => (
+                  {activeKitItem.scenes.map((scene, idx) => (
                     <button
                       key={scene.timecode}
                       type="button"
-                      onClick={() => {
-                        setActiveSceneIndex(idx);
-                        setIsPlayingModal(false);
-                      }}
+                      onClick={() => setActiveSceneIndex(idx)}
                       className={`text-left p-2.5 rounded-md border transition-colors cursor-pointer ${
                         idx === activeSceneIndex
                           ? 'bg-white/10 border-[#B7D400] text-[#F4F4EF]'
@@ -284,14 +287,14 @@ export function Portfolio({ onBookSimilar }: PortfolioProps) {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                 <div>
                   <p className="text-xs text-[#F4F4EF]/55">Measured Outcome</p>
-                  <p className="text-sm font-semibold text-[#F4F4EF]">{activeItem.outcome}</p>
+                  <p className="text-sm font-semibold text-[#F4F4EF]">{activeKitItem.outcome}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => {
-                    const title = `${activeItem.format} (${activeItem.title} style)`;
-                    closeModal();
+                    const title = `${activeKitItem.format} (${activeKitItem.title} style)`;
+                    closeKitModal();
                     onBookSimilar(title);
                   }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#B7D400] text-[#111111] rounded-md hover:bg-[#CBEB00] transition-colors cursor-pointer whitespace-nowrap shrink-0"

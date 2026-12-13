@@ -1,25 +1,87 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, MessageCircle, Pause, Play } from 'lucide-react';
-import { HERO_REEL_FRAMES, buildWhatsAppUrl } from '../data/agencyData';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Maximize2,
+  MessageCircle,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import {
+  HERO_REEL_FRAMES,
+  buildWhatsAppUrl,
+  type HeroReelFrame,
+} from '../data/agencyData';
 
 interface HeroProps {
   onGetQuote: () => void;
   onExplorePortfolio: () => void;
+  onOpenReelModal: (frame: HeroReelFrame) => void;
 }
 
-export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
+export function Hero({
+  onGetQuote,
+  onExplorePortfolio,
+  onOpenReelModal,
+}: HeroProps) {
   const [activeFrame, setActiveFrame] = useState(0);
   const [isLooping, setIsLooping] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [sourceIdxMap, setSourceIdxMap] = useState<Record<string, number>>({});
+  const [videoFailedMap, setVideoFailedMap] = useState<Record<string, boolean>>({});
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  const currentFrame = HERO_REEL_FRAMES[activeFrame];
+  const currentSourceIndex = sourceIdxMap[currentFrame.id] ?? 0;
+  const activeVideoSrc = currentFrame.videoFallbacks[currentSourceIndex];
+  const hasVideoError = Boolean(videoFailedMap[currentFrame.id]);
+
+  // Slide progression timer synced with isLooping
   useEffect(() => {
     if (!isLooping) return;
     const timer = window.setInterval(() => {
       setActiveFrame((prev) => (prev + 1) % HERO_REEL_FRAMES.length);
-    }, 4500);
+    }, 5500);
     return () => window.clearInterval(timer);
   }, [isLooping]);
 
-  const currentFrame = HERO_REEL_FRAMES[activeFrame];
+  // Sync actual <video> play/pause and mute state with Pause Reel / Play Reel
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || hasVideoError) return;
+
+    vid.muted = isMuted;
+    if (isLooping) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  }, [isLooping, isMuted, activeFrame, activeVideoSrc, hasVideoError]);
+
+  const handleVideoError = () => {
+    const nextIdx = currentSourceIndex + 1;
+    if (nextIdx < currentFrame.videoFallbacks.length) {
+      setSourceIdxMap((prev) => ({
+        ...prev,
+        [currentFrame.id]: nextIdx,
+      }));
+    } else {
+      setVideoFailedMap((prev) => ({
+        ...prev,
+        [currentFrame.id]: true,
+      }));
+    }
+  };
+
+  const openActiveReelModal = () => {
+    setIsLooping(false);
+    setIsMuted(true);
+    onOpenReelModal({
+      ...currentFrame,
+      videoSrc: activeVideoSrc,
+    });
+  };
 
   return (
     <section
@@ -86,62 +148,118 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Focal Anchor: Lightweight Showreel Visual Stage (no heavy video autoplay) */}
+          {/* Right Focal Anchor: Live Looping 4-Slide Reel Showcase Card */}
           <div className="lg:col-span-5 flex">
-            <div className="w-full rounded-xl bg-[#1A1A17] border border-white/12 p-5 sm:p-6 flex flex-col justify-between min-h-[340px] lg:h-full relative overflow-hidden">
-              {/* Subtle studio frame grid */}
+            <div className="w-full rounded-xl bg-[#1A1A17] border border-white/12 p-5 sm:p-6 flex flex-col justify-between min-h-[380px] lg:h-full relative overflow-hidden">
+              {/* Background Looping Reel Video */}
+              {!hasVideoError && (
+                <video
+                  ref={videoRef}
+                  key={activeVideoSrc}
+                  src={activeVideoSrc}
+                  autoPlay={isLooping}
+                  muted={isMuted}
+                  loop
+                  playsInline
+                  onError={handleVideoError}
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
+              )}
+
+              {/* Dark Contrast Scrim over Video */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle at 82% 18%, rgba(183, 212, 0, 0.28), transparent 48%), linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
-                  backgroundSize: '100% 100%, 40px 40px, 40px 40px',
-                }}
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/65 to-[#111111]/75"
               />
+              {hasVideoError && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(circle at 82% 18%, rgba(183, 212, 0, 0.28), transparent 48%), linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+                    backgroundSize: '100% 100%, 40px 40px, 40px 40px',
+                  }}
+                />
+              )}
 
               {/* Top Showreel Control Bar */}
-              <div className="relative z-10 flex items-center justify-between gap-4">
-                <span className="text-xs font-medium text-[#B7D400] tracking-wide">
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#B7D400] tracking-wide truncate">
                   {currentFrame.label}
                 </span>
 
-                <button
-                  type="button"
-                  onClick={() => setIsLooping((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#F4F4EF]/85 bg-white/8 hover:bg-white/15 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  aria-label={isLooping ? 'Pause showreel preview' : 'Play showreel preview'}
-                >
-                  {isLooping ? (
-                    <>
-                      <Pause className="w-3.5 h-3.5 text-[#B7D400]" />
-                      <span>Pause Reel</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 text-[#B7D400]" />
-                      <span>Play Reel</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsMuted((prev) => !prev)}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#F4F4EF]/85 bg-black/50 hover:bg-black/75 border border-white/15 transition-colors cursor-pointer"
+                    aria-label={isMuted ? 'Unmute reel audio' : 'Mute reel audio'}
+                    title={isMuted ? 'Unmute audio' : 'Mute audio'}
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-3.5 h-3.5 text-[#F4F4EF]" />
+                    ) : (
+                      <Volume2 className="w-3.5 h-3.5 text-[#B7D400]" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={openActiveReelModal}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#F4F4EF]/85 bg-black/50 hover:bg-black/75 border border-white/15 transition-colors cursor-pointer"
+                    aria-label="Expand reel in modal player"
+                    title="Expand video player"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5 text-[#F4F4EF]" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsLooping((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#F4F4EF] bg-black/60 hover:bg-black/80 border border-white/15 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    aria-label={isLooping ? 'Pause reel and progression' : 'Play reel and progression'}
+                  >
+                    {isLooping ? (
+                      <>
+                        <Pause className="w-3.5 h-3.5 text-[#B7D400]" />
+                        <span>Pause Reel</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="w-3.5 h-3.5 text-[#B7D400]" />
+                        <span>Play Reel</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
-              {/* Center Frame Stage */}
-              <div className="relative z-10 my-8">
-                <div className="text-xs text-[#F4F4EF]/60 mb-2">
+              {/* Center Frame Stage (click to watch with audio in modal) */}
+              <button
+                type="button"
+                onClick={openActiveReelModal}
+                className="relative z-10 my-8 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B7D400] rounded-lg"
+                aria-label={`Open ${currentFrame.title} in video player`}
+              >
+                <div className="text-xs text-[#F4F4EF]/75 mb-2">
                   {currentFrame.location}
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-[1.75rem] leading-tight text-[#F4F4EF] [text-wrap:balance]">
+                <h2 className="font-display font-bold text-2xl sm:text-[1.75rem] leading-tight text-[#F4F4EF] group-hover:text-[#B7D400] transition-colors [text-wrap:balance]">
                   {currentFrame.title}
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#F4F4EF]/80 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#F4F4EF]/85 leading-relaxed">
                   {currentFrame.headline}
                 </p>
-              </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B7D400]">
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Watch with audio</span>
+                </span>
+              </button>
 
-              {/* Bottom Timeline Selector */}
+              {/* Bottom Timeline Selector (01 - 04) */}
               <div className="relative z-10 space-y-3">
-                <div className="text-xs text-[#F4F4EF]/65">{currentFrame.specs}</div>
+                <div className="text-xs text-[#F4F4EF]/75">{currentFrame.specs}</div>
 
                 <div className="grid grid-cols-4 gap-2 pt-1">
                   {HERO_REEL_FRAMES.map((frame, index) => {
@@ -152,12 +270,11 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
                         type="button"
                         onClick={() => {
                           setActiveFrame(index);
-                          setIsLooping(false);
                         }}
                         aria-label={`Preview reel frame ${index + 1}: ${frame.title}`}
                         className="group text-left py-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B7D400]"
                       >
-                        <div className="h-1 w-full bg-white/15 rounded-full overflow-hidden">
+                        <div className="h-1 w-full bg-white/20 rounded-full overflow-hidden">
                           {isActive ? (
                             <div
                               key={`${frame.id}-${isLooping ? 'play' : 'paused'}`}
@@ -166,12 +283,12 @@ export function Hero({ onGetQuote, onExplorePortfolio }: HeroProps) {
                               }`}
                             />
                           ) : (
-                            <div className="h-full w-0 group-hover:w-full bg-white/40 transition-all duration-200" />
+                            <div className="h-full w-0 group-hover:w-full bg-white/45 transition-all duration-200" />
                           )}
                         </div>
                         <span
                           className={`mt-1.5 block text-[11px] tabular-nums truncate ${
-                            isActive ? 'text-[#B7D400] font-semibold' : 'text-[#F4F4EF]/50'
+                            isActive ? 'text-[#B7D400] font-semibold' : 'text-[#F4F4EF]/60'
                           }`}
                         >
                           0{index + 1}

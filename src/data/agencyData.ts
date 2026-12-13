@@ -27,6 +27,19 @@ export interface PortfolioScene {
   accentTone: string;
 }
 
+export interface HeroReelFrame {
+  id: string;
+  label: string;
+  title: string;
+  location: string;
+  headline: string;
+  specs: string;
+  videoSrc: string;
+  videoFallbacks: string[];
+  category: Exclude<PortfolioCategory, 'All'>;
+  outcome: string;
+}
+
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -36,6 +49,7 @@ export interface PortfolioItem {
   format: string;
   duration: string;
   isVideo: boolean;
+  videoSrc?: string;
   outcome: string;
   palette: {
     bg: string;
@@ -89,38 +103,58 @@ export function buildWhatsAppUrl(message?: string): string {
   return `https://wa.me/${AGENCY_CONTACT.whatsappNumberRaw}?text=${encoded}`;
 }
 
-export const HERO_REEL_FRAMES = [
+export const HERO_REEL_FRAMES: HeroReelFrame[] = [
   {
-    id: 'ai-ad',
-    label: 'Commercial AI Ad · 0:25',
-    title: 'Global Hospitality & QSR Spot',
-    location: 'High-Converting Ad Funnels',
-    headline: 'Cinema-grade product motion built for mobile feeds',
-    specs: '9:16 Vertical · AI Motion + Voiceover · 48h Turnaround',
+    id: 'jy-bites',
+    label: 'Commercial Reel · 0:15',
+    title: 'JY Bites Lifestyle & Food Reel',
+    location: 'Short-Form Commercial Reel',
+    headline:
+      'High-energy 15s vertical lifestyle reel engineered to stop scrolls and spark instant appetite.',
+    specs: '9:16 Vertical · Commercial Motion · 48h Turnaround',
+    videoSrc: '/videos/jy-bites.mp4',
+    videoFallbacks: ['/videos/jy-bites.mp4'],
+    category: 'Reels',
+    outcome: 'High-retention 15s vertical showcase engineered for mobile feeds',
   },
   {
-    id: 'reel-prod',
-    label: 'Video Production · 0:35',
-    title: 'Lifestyle & Roastery Campaign Reel',
-    location: 'Global E-Commerce & Hospitality',
-    headline: 'Dynamic 4K production with beat-synced color grading',
-    specs: 'Short-Form Reel · Sound Design · Multi-Platform Export',
+    id: 'turkey-visa',
+    label: 'Commercial AI Ad · 0:30',
+    title: 'International Study & Visa Ad Campaign',
+    location: 'Global Education & Mobility',
+    headline:
+      'Conversion-focused vertical ad built to drive international study enquiries and visa consultations.',
+    specs: '9:16 Vertical · Voiceover + Captions · Worldwide Delivery',
+    videoSrc: '/videos/turkey-study-visa-ad.mp4',
+    videoFallbacks: ['/videos/turkey-study-visa-ad.mp4'],
+    category: 'AI Ads',
+    outcome: '+140% qualified student consultation enquiries in 3 weeks',
   },
   {
-    id: 'print-brand',
-    label: 'Branding & Print · Complete Kit',
-    title: 'Storefront Signage & Packaging',
-    location: 'Worldwide Delivery · Print Ready',
-    headline: 'From vector logo lockup to large-format signage and apparel',
-    specs: 'Logo Suite · Signage & Packaging · Custom Apparel',
+    id: 'fj-view',
+    label: 'Project Showcase · 0:30',
+    title: 'Architectural View & Site Showcase',
+    location: 'Real Estate & Project Documentation',
+    headline:
+      'Crisp vertical site showcase highlighting architectural elevation, surroundings, and visual scale.',
+    specs: '9:16 Vertical · Clean Color Grade · Multi-Platform Ready',
+    videoSrc: '/videos/fj-view.mp4',
+    videoFallbacks: ['/videos/fj-view.mp4'],
+    category: 'Reels',
+    outcome: '24 private buyer tour requests generated in 14 days',
   },
   {
-    id: 'web-launch',
-    label: 'Web & App · Mobile-First',
-    title: 'Direct-to-Consumer Funnel Build',
-    location: 'Global E-Commerce & Startups',
-    headline: 'Fast-loading pages wired straight to instant lead capture',
-    specs: 'Under 3s Mobile Load · Worldwide Delivery · SEO Ready',
+    id: 'dec-update',
+    label: 'Campaign Update · 0:35',
+    title: 'Campaign & Progress Update Reel',
+    location: 'Brand & Milestone Storytelling',
+    headline:
+      'Beat-synced campaign update reel designed to keep audiences and stakeholders locked into every milestone.',
+    specs: '9:16 Vertical · Beat-Synced Edit · Built for Scale',
+    videoSrc: '/videos/dec-2024-update.mp4',
+    videoFallbacks: ['/videos/dec-2024-update.mp4'],
+    category: 'Reels',
+    outcome: '3.2x audience retention across social launch channels',
   },
 ];
 
@@ -249,15 +283,54 @@ export const PACKAGES: PackageItem[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
+    id: 'p-0',
+    title: 'Culinary & Lifestyle Short Reel',
+    client: 'JY Bites',
+    location: 'Global Food & Hospitality',
+    category: 'Reels',
+    format: '9:16 Vertical Commercial Reel',
+    duration: '0:15',
+    isVideo: true,
+    videoSrc: '/videos/jy-bites.mp4',
+    outcome: 'High-retention 15s vertical spot engineered for paid & organic reach',
+    palette: {
+      bg: '#161614',
+      surface: '#24241F',
+      accent: '#B7D400',
+      ink: '#F4F4EF',
+    },
+    scenes: [
+      {
+        timecode: '00:00 – 00:04',
+        caption: 'High-energy macro opening frame designed to halt fast mobile feeds',
+        visualFocus: 'Appetite-first visual hook',
+        accentTone: '#B7D400',
+      },
+      {
+        timecode: '00:05 – 00:11',
+        caption: 'Tightly cut lifestyle sequence synced to percussive audio hits',
+        visualFocus: 'Beat-matched pacing',
+        accentTone: '#F4F4EF',
+      },
+      {
+        timecode: '00:12 – 00:15',
+        caption: 'Clean brand sign-off built for direct social ordering',
+        visualFocus: 'Conversion lockup',
+        accentTone: '#B7D400',
+      },
+    ],
+  },
+  {
     id: 'p-1',
-    title: 'Double Smash Launch Commercial',
-    client: 'Buns & Ember',
-    location: 'Hospitality & QSR',
+    title: 'Global Study Visa Commercial',
+    client: 'EuroBridge Admissions',
+    location: 'International Education',
     category: 'AI Ads',
     format: '9:16 Commercial AI Ad',
-    duration: '0:25',
+    duration: '0:30',
     isVideo: true,
-    outcome: '+185% direct online & WhatsApp orders in 30 days',
+    videoSrc: '/videos/turkey-study-visa-ad.mp4',
+    outcome: '+140% qualified student consultation enquiries in 3 weeks',
     palette: {
       bg: '#161614',
       surface: '#23231E',
@@ -266,35 +339,36 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     },
     scenes: [
       {
-        timecode: '00:00 – 00:08',
-        caption: 'Sizzling close-up frame with kinetic lime offer callout',
-        visualFocus: 'Macro grill sear & steam motion',
+        timecode: '00:00 – 00:10',
+        caption: 'Scroll-stopping scholarship & visa eligibility hook',
+        visualFocus: 'AI visual opener & kinetic typography',
         accentTone: '#B7D400',
       },
       {
-        timecode: '00:09 – 00:18',
-        caption: 'Split-screen combo reveal with crisp studio voiceover',
-        visualFocus: 'Double patty stack + fries drop',
+        timecode: '00:11 – 00:22',
+        caption: 'Campus lifestyle sequence with guided voiceover',
+        visualFocus: '3-step admission breakdown',
         accentTone: '#E5E5DC',
       },
       {
-        timecode: '00:19 – 00:25',
-        caption: 'Brand endplate & instant order conversion CTA frame',
-        visualFocus: 'Storefront visual & deal lockup',
+        timecode: '00:23 – 00:30',
+        caption: 'Direct WhatsApp consultation booking endplate',
+        visualFocus: 'Lead-capture call to action',
         accentTone: '#B7D400',
       },
     ],
   },
   {
     id: 'p-2',
-    title: 'Morning Pour & Pastry Reel',
-    client: 'Kaghan Roastery',
-    location: 'Specialty Coffee Brand',
+    title: 'Year-End Campaign Update Reel',
+    client: 'Horizon Ventures',
+    location: 'Corporate & Startups',
     category: 'Reels',
-    format: '4K Brand Reel',
-    duration: '0:32',
+    format: '9:16 Brand Update Reel',
+    duration: '0:35',
     isVideo: true,
-    outcome: '48,000 organic views in first 10 days',
+    videoSrc: '/videos/dec-2024-update.mp4',
+    outcome: '3.2x audience retention across social launch channels',
     palette: {
       bg: '#1A1917',
       surface: '#2A2824',
@@ -303,35 +377,36 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     },
     scenes: [
       {
-        timecode: '00:00 – 00:10',
-        caption: 'Espresso extraction whip-pan transition at counter',
-        visualFocus: 'Handheld gimbal shot + ambient audio',
+        timecode: '00:00 – 00:12',
+        caption: 'Milestone highlight reel with rhythmic editorial cuts',
+        visualFocus: 'Key metrics & motion headlines',
         accentTone: '#D4B483',
       },
       {
-        timecode: '00:11 – 00:22',
-        caption: 'Croissant tear & table spread in warm morning light',
-        visualFocus: '60fps slow-motion texture detail',
+        timecode: '00:13 – 00:25',
+        caption: 'Behind-the-scenes studio & client delivery highlights',
+        visualFocus: 'Dynamic pacing & sound design',
         accentTone: '#F4F4EF',
       },
       {
-        timecode: '00:23 – 00:32',
-        caption: 'Weekend menu highlight card & brand lockup',
-        visualFocus: 'Clean editorial menu slate',
+        timecode: '00:26 – 00:35',
+        caption: 'Forward roadmap card & partnership callout',
+        visualFocus: 'Brand lockup & CTA',
         accentTone: '#B7D400',
       },
     ],
   },
   {
     id: 'p-3',
-    title: 'Winter Drop Streetwear Spot',
-    client: 'Margalla Thread',
-    location: 'Global D2C Apparel',
+    title: 'Nordic University Admissions Ad',
+    client: 'Nordic Scholar Hub',
+    location: 'Global Education Ad Funnel',
     category: 'AI Ads',
     format: '9:16 AI Commercial',
-    duration: '0:40',
+    duration: '0:45',
     isVideo: true,
-    outcome: 'Sold out 120-hoodie batch in 9 days via social DMs',
+    videoSrc: '/videos/danish-university-v5.mp4',
+    outcome: '4.1x click-through rate on targeted social campaigns',
     palette: {
       bg: '#111111',
       surface: '#1F1F1F',
@@ -340,21 +415,21 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     },
     scenes: [
       {
-        timecode: '00:00 – 00:12',
-        caption: 'Heavyweight 420gsm fleece texture reveal in moody architectural backdrop',
-        visualFocus: 'AI environment + garment detail',
+        timecode: '00:00 – 00:15',
+        caption: 'High-impact intake announcement with bold lime callouts',
+        visualFocus: 'AI campus backdrop + hook copy',
         accentTone: '#B7D400',
       },
       {
-        timecode: '00:13 – 00:28',
-        caption: '3 colorway fast cuts synced to percussive beat',
-        visualFocus: 'Obsidian, Bone, Olive fit checks',
+        timecode: '00:16 – 00:32',
+        caption: 'Program highlights and tuition clarity synced to voiceover',
+        visualFocus: 'Structured information cards',
         accentTone: '#F4F4EF',
       },
       {
-        timecode: '00:29 – 00:40',
-        caption: 'Size chart & worldwide shipping offer lockup',
-        visualFocus: 'Direct checkout sizing guide',
+        timecode: '00:33 – 00:45',
+        caption: 'Application deadline lockup & instant enquiry prompt',
+        visualFocus: 'Conversion endplate',
         accentTone: '#B7D400',
       },
     ],
@@ -398,14 +473,15 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-5',
-    title: 'Luxury Residence Walk-Through',
-    client: 'J7 Heights Living',
-    location: 'Commercial Real Estate',
+    title: 'Architectural Panorama Reel',
+    client: 'Crestline Properties',
+    location: 'Luxury Hospitality & Real Estate',
     category: 'Reels',
-    format: 'Vertical Property Reel',
-    duration: '0:45',
+    format: '4K Vertical Showcase Reel',
+    duration: '0:30',
     isVideo: true,
-    outcome: '19 qualified buyer enquiries booked in 2 weeks',
+    videoSrc: '/videos/fj-view.mp4',
+    outcome: '24 qualified private tour enquiries in 14 days',
     palette: {
       bg: '#181A18',
       surface: '#252825',
@@ -414,20 +490,20 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     },
     scenes: [
       {
-        timecode: '00:00 – 00:15',
-        caption: 'Exterior elevation aerial-style architectural opener',
-        visualFocus: 'Landmark orientation & scale',
+        timecode: '00:00 – 00:10',
+        caption: 'Sweeping scenic vista and architectural arrival frame',
+        visualFocus: 'Wide panoramic opener',
         accentTone: '#B7D400',
       },
       {
-        timecode: '00:16 – 00:32',
-        caption: 'Living room daylight & panoramic terrace view pan',
-        visualFocus: 'Wide architectural interior cut',
+        timecode: '00:11 – 00:22',
+        caption: 'Interior light flow and terrace view transition',
+        visualFocus: 'Smooth stabilized motion cut',
         accentTone: '#F4F4EF',
       },
       {
-        timecode: '00:33 – 00:45',
-        caption: 'Payment plan summary & direct private tour booking card',
+        timecode: '00:23 – 00:30',
+        caption: 'Private booking card & direct concierge contact',
         visualFocus: 'Lead capture summary',
         accentTone: '#B7D400',
       },
@@ -472,14 +548,15 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-7',
-    title: 'Dental Studio Awareness Spot',
-    client: 'Margalla Smile Studio',
-    location: 'Healthcare & Aesthetics',
-    category: 'AI Ads',
-    format: '1-Minute Commercial AI Ad',
-    duration: '1:00',
+    title: 'Commercial Build Progress Reel',
+    client: 'Apex Developments',
+    location: 'Commercial Real Estate',
+    category: 'Reels',
+    format: 'Vertical Site Progress Reel',
+    duration: '0:40',
     isVideo: true,
-    outcome: '42 new patient consultations from Meta ad run',
+    videoSrc: '/videos/construction-progress-2.mp4',
+    outcome: 'Boosted investor confidence with visual milestone reporting',
     palette: {
       bg: '#15181C',
       surface: '#20252B',
@@ -488,21 +565,21 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     },
     scenes: [
       {
-        timecode: '00:00 – 00:20',
-        caption: 'Clean 3D aligner visualization replacing technical jargon',
-        visualFocus: 'Patient-friendly visual demo',
+        timecode: '00:00 – 00:14',
+        caption: 'Aerial structural overview showing active site scale',
+        visualFocus: 'Wide elevation reveal',
         accentTone: '#B7D400',
       },
       {
-        timecode: '00:21 – 00:45',
-        caption: '3-step consultation walkthrough with clear care timeline',
-        visualFocus: 'Trust & hygiene highlights',
+        timecode: '00:15 – 00:28',
+        caption: 'On-site engineering and facade milestone walkthrough',
+        visualFocus: 'Crisp documentary pacing',
         accentTone: '#F4F4EF',
       },
       {
-        timecode: '00:46 – 01:00',
-        caption: 'Studio hours & same-day WhatsApp booking prompt',
-        visualFocus: 'Appointment conversion endplate',
+        timecode: '00:29 – 00:40',
+        caption: 'Investor update lockup & direct sales desk CTA',
+        visualFocus: 'Milestone conversion endplate',
         accentTone: '#B7D400',
       },
     ],
