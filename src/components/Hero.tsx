@@ -157,6 +157,7 @@ export function Hero({
                   ref={videoRef}
                   key={activeVideoSrc}
                   src={activeVideoSrc}
+                  preload="metadata"
                   autoPlay={isLooping}
                   muted={isMuted}
                   loop

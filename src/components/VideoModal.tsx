@@ -103,6 +103,7 @@ export function VideoModal({ video, onClose, onBookSimilar }: VideoModalProps) {
               <video
                 key={activeSrc}
                 src={activeSrc}
+                preload="auto"
                 controls
                 autoPlay
                 playsInline

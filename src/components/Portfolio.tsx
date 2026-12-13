@@ -112,8 +112,8 @@ export function Portfolio({ onBookSimilar, onOpenVideo }: PortfolioProps) {
                   {showVideoThumb && (
                     <>
                       <video
-                        src={`${item.videoSrc}#t=0.1`}
-                        preload="metadata"
+                        src={item.videoSrc}
+                        preload="none"
                         muted
                         playsInline
                         onError={() =>
