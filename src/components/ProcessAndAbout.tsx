@@ -2,10 +2,10 @@ import { Check } from 'lucide-react';
 import { AGENCY_CONTACT, PROCESS_STEPS } from '../data/agencyData';
 
 const WHY_CHOOSE_POINTS = [
-  'Single team for reels, AI ads, design, printing, and web',
-  'Consistent brand identity from social feeds to physical packaging',
-  'Fast 48–72h AI commercial delivery built for global scale',
-  'Headquartered in Islamabad with seamless worldwide remote collaboration',
+  'Single team for video, design, printing, web, games, and marketing',
+  'Consistent brand identity from social campaigns to physical print',
+  'Everything handled in-house under one roof with zero vendor delays',
+  'Based in Islamabad with seamless collaboration for international clients',
 ];
 
 export function ProcessAndAbout() {
@@ -74,13 +74,13 @@ export function ProcessAndAbout() {
         >
           <div className="lg:col-span-7">
             <p className="text-xs sm:text-sm font-medium text-[#B7D400] mb-3">
-              About Us &amp; Why Choose {AGENCY_CONTACT.legalName}
+              About {AGENCY_CONTACT.legalName} · One Window Solution for All.
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#F4F4EF] [text-wrap:balance]">
-              A one-window global creative partner eliminating disconnected vendor handoffs
+              Based in Islamabad. Working Worldwide.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#F4F4EF]/80 leading-relaxed max-w-2xl">
-              Instead of managing separate videographers, AI ad creators, graphic designers, print production teams, and web developers, our in-house studio handles your entire campaign under one roof—keeping your visuals sharp, fast, and aligned across every digital and physical touchpoint worldwide.
+              Spoilerz.Media is your one-window solution for all creative needs. From video production, graphic design and printing to web development and digital marketing, we handle everything under one roof for clients across the globe.
             </p>
 
             <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#F4F4EF]/85">
@@ -97,10 +97,10 @@ export function ProcessAndAbout() {
             <div className="rounded-lg bg-[#1A1A17] border border-white/10 p-4 sm:p-5">
               <p className="text-xs text-[#F4F4EF]/60">Studio Model</p>
               <p className="mt-1 font-display font-bold text-lg text-[#F4F4EF]">
-                One Window
+                One Window Solution for All.
               </p>
               <p className="mt-1 text-xs text-[#F4F4EF]/70">
-                Video, AI ads, print &amp; web in-house
+                Video, design, print, web, games &amp; marketing
               </p>
             </div>
             <div className="rounded-lg bg-[#1A1A17] border border-white/10 p-4 sm:p-5">
@@ -113,9 +113,12 @@ export function ProcessAndAbout() {
               </p>
             </div>
             <div className="col-span-2 rounded-lg bg-[#1A1A17] border border-white/10 p-4 sm:p-5">
-              <p className="text-xs text-[#F4F4EF]/60">Headquarters &amp; Reach</p>
+              <p className="text-xs text-[#F4F4EF]/60">Location &amp; Global Reach</p>
               <p className="mt-1 font-display font-semibold text-sm sm:text-base text-[#F4F4EF]">
-                Headquartered in Islamabad · Working Globally
+                Based in Islamabad. Working Worldwide.
+              </p>
+              <p className="mt-1 text-xs text-[#F4F4EF]/70">
+                {AGENCY_CONTACT.fullAddress}
               </p>
             </div>
           </div>

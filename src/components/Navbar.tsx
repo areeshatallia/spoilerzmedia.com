@@ -28,7 +28,7 @@ export function Navbar() {
       {/* Sleek Non-Sticky Top Announcement Bar */}
       <div className="bg-[#B7D400] text-[#111111] py-2 px-4 text-center text-xs sm:text-sm font-semibold tracking-tight">
         <p className="max-w-6xl mx-auto truncate">
-          Global One-Window Creative &amp; AI Ad Studio — 48h Ad Turnaround
+          Spoilerz.Media — One Window Solution for All. · Based in Islamabad. Working Worldwide.
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export function Navbar() {
           <div className="flex items-center gap-3 shrink-0">
             <a
               href={buildWhatsAppUrl(
-                "Hi The Spoilers Media! I'm interested in your ads/content services."
+                "Hi Spoilerz.Media! I'm interested in your creative and digital services."
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -105,7 +105,7 @@ export function Navbar() {
             <div className="pt-2">
               <a
                 href={buildWhatsAppUrl(
-                  "Hi The Spoilers Media! I'm interested in your ads/content services."
+                  "Hi Spoilerz.Media! I'm interested in your creative and digital services."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -115,7 +115,7 @@ export function Packages({ onBookPackage }: PackagesProps) {
 
                   <a
                     href={buildWhatsAppUrl(
-                      `Hi The Spoilers Media! I'd like a custom quote for the ${bookingLabel} package.`
+                      `Hi Spoilerz.Media! I'd like a custom quote for the ${bookingLabel} package.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -141,17 +141,17 @@ export function Packages({ onBookPackage }: PackagesProps) {
               Monthly Growth Retainers
             </p>
             <h3 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#F4F4EF] [text-wrap:balance]">
-              Combined Growth Packages (Posts + Reels + AI Ads)
+              Combined One-Window Packages (Video + Design + Print + Marketing)
             </h3>
             <p className="mt-2.5 text-sm sm:text-base text-[#F4F4EF]/80 leading-relaxed">
-              Need a full monthly content engine for your brand, hospitality group, or startup? Combine feed posts, reels, AI ads, branding, and web assets into one scalable custom retainer.
+              Need a complete creative engine for your brand? Combine video production, graphic design, printing, web, games, and digital marketing into one scalable retainer.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => onBookPackage('Combined Growth Package (Posts + Reels + AI Ads)')}
+              onClick={() => onBookPackage('Combined Growth Package (Video + Design + Print + Marketing)')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold bg-[#B7D400] text-[#111111] rounded-md hover:bg-[#CBEB00] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Request Custom Quote</span>

@@ -20,7 +20,10 @@ export function Footer() {
             <a href="#top" className="inline-flex items-center" aria-label="Spoilerz.Media home">
               <BrandMark tone="dark" />
             </a>
-            <p className="text-xs sm:text-sm text-[#F4F4EF]/65">
+            <p className="text-xs sm:text-sm font-semibold text-[#B7D400]">
+              {AGENCY_CONTACT.tagline} · Based in Islamabad. Working Worldwide.
+            </p>
+            <p className="text-xs sm:text-sm text-[#F4F4EF]/70">
               {AGENCY_CONTACT.fullAddress}
             </p>
           </div>

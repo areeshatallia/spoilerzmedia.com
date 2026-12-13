@@ -5,7 +5,7 @@ export interface ServiceItem {
   summary: string;
   deliverables: string;
   featured?: boolean;
-  iconName: 'sparkles' | 'video' | 'layout' | 'palette' | 'printer' | 'globe';
+  iconName: 'video' | 'palette' | 'printer' | 'globe' | 'gamepad' | 'megaphone';
 }
 
 export interface PackageItem {
@@ -79,26 +79,27 @@ export interface ProcessStep {
 }
 
 export const AGENCY_CONTACT = {
-  brandDisplay: 'thespoilerz.Media',
-  legalName: 'The Spoilers Media',
+  brandDisplay: 'Spoilerz.Media',
+  legalName: 'Spoilerz.Media',
   domain: 'spoilerzmedia.com',
-  tagline: 'Spoil the trends. Set the next one.',
-  addressLine1: 'Office No. 123, J7 Building',
-  addressLine2: 'MVHS D-17/2, Islamabad',
-  fullAddress: 'Office No. 123, J7 Building, MVHS D-17/2, Islamabad',
+  tagline: 'One Window Solution for All.',
+  addressLine1: 'J7 Mall, MVHS D-17',
+  addressLine2: 'Islamabad, 46000, Pakistan',
+  fullAddress: 'J7 Mall, MVHS D-17, Islamabad, 46000, Pakistan',
   instagramHandle: '@thespoilerz.media',
   instagramUrl: 'https://instagram.com/thespoilerz.media',
   whatsappNumberRaw: '923130500606',
   whatsappDisplay: '+92 313 0500606',
   emailDisplay: 'hello@spoilerzmedia.com',
-  mapsUrl: 'https://maps.google.com/?q=J7+Building+MVHS+D-17/2+Islamabad',
+  mapsUrl:
+    'https://maps.google.com/?q=J7+Mall,+MVHS+D-17,+Islamabad,+46000,+Pakistan',
   mapsEmbedUrl:
-    'https://www.google.com/maps?q=J7+Building+MVHS+D-17/2+Islamabad&output=embed',
+    'https://www.google.com/maps?q=J7+Mall,+MVHS+D-17,+Islamabad,+46000,+Pakistan&output=embed',
 };
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMsg =
-    "Hi The Spoilers Media! I'm interested in your ads/content services.";
+    "Hi Spoilerz.Media! I'm interested in your creative and digital services.";
   const encoded = encodeURIComponent(message || defaultMsg);
   return `https://wa.me/${AGENCY_CONTACT.whatsappNumberRaw}?text=${encoded}`;
 }
@@ -106,124 +107,126 @@ export function buildWhatsAppUrl(message?: string): string {
 export const HERO_REEL_FRAMES: HeroReelFrame[] = [
   {
     id: 'jy-bites',
-    label: 'Featured Reel · 0:15',
-    title: 'JY Bites — Short-Form Commercial Reel',
-    location: 'Food & Lifestyle Campaign',
+    label: 'Food & Hospitality · 0:15',
+    title: 'AI Commercial Ad — Food & Lifestyle',
+    location: 'Food & Hospitality',
     headline:
-      'High-energy 15s vertical lifestyle reel engineered to stop scrolls and spark instant appetite.',
-    specs: '9:16 Vertical · Commercial Motion · 48h Turnaround',
+      'High-impact short-form AI commercial crafted for food, beverage, and hospitality brands.',
+    specs: '9:16 Vertical · Commercial Motion · Fast Turnaround',
     videoSrc: '/videos/jy-bites.mp4',
     videoFallbacks: ['/videos/jy-bites.mp4'],
     category: 'Reels',
-    outcome: 'High-retention 15s vertical showcase engineered for mobile feeds',
+    outcome:
+      'High-impact short-form AI commercial crafted for food, beverage, and hospitality brands.',
   },
   {
     id: 'construction-progress',
-    label: 'Site Progress Reel · 0:40',
-    title: 'Construction Progress 2.0 Reel',
-    location: 'Real Estate & Engineering',
+    label: 'Construction & Infrastructure · 0:40',
+    title: 'Construction Progress & Site Update',
+    location: 'Construction & Infrastructure',
     headline:
-      'Visual milestone documentation reel crafted to strengthen investor and buyer confidence.',
+      'Visual milestone and on-site development update built for real estate developers and contractors.',
     specs: '9:16 Vertical · Documentary Pacing · Worldwide Delivery',
     videoSrc: '/videos/construction-progress-2.mp4',
     videoFallbacks: ['/videos/construction-progress-2.mp4'],
     category: 'Reels',
-    outcome: 'Visual milestone reporting built for real estate and development teams',
+    outcome:
+      'Visual milestone and on-site development update built for real estate developers and contractors.',
   },
   {
     id: 'fj-view',
-    label: 'Visual Showcase · 0:30',
-    title: 'FJ View — Property & Site Reel',
-    location: 'Real Estate & Architectural View',
+    label: 'Real Estate & Architecture · 0:30',
+    title: 'Real Estate & Architectural Showcase',
+    location: 'Real Estate & Architecture',
     headline:
-      'Crisp vertical visual reel showcasing architectural elevation, surroundings, and panoramic scale.',
+      'Panoramic property and architectural view reel tailored for buyer and investor enquiries.',
     specs: '9:16 Vertical · Clean Color Grade · Multi-Platform Ready',
     videoSrc: '/videos/fj-view.mp4',
     videoFallbacks: ['/videos/fj-view.mp4'],
     category: 'Reels',
-    outcome: 'Built to showcase site atmosphere and drive private buyer viewings',
+    outcome:
+      'Panoramic property and architectural view reel tailored for buyer and investor enquiries.',
   },
   {
     id: 'dec-update',
-    label: 'Campaign Update · 0:35',
-    title: 'December 2024 Campaign Update Reel',
-    location: 'Brand & Milestone Storytelling',
+    label: 'Corporate & Brand Comms · 0:35',
+    title: 'Brand Milestone & Campaign Update Reel',
+    location: 'Corporate & Brand Comms',
     headline:
-      'Beat-synced campaign update reel crafted to showcase milestones and keep audiences engaged.',
+      'Dynamic progress and announcement reel designed for ongoing social media engagement.',
     specs: '9:16 Vertical · Beat-Synced Edit · Built for Scale',
     videoSrc: '/videos/dec-2024-update.mp4',
     videoFallbacks: ['/videos/dec-2024-update.mp4'],
     category: 'Reels',
-    outcome: 'High-retention recap designed for cross-platform social momentum',
+    outcome:
+      'Dynamic progress and announcement reel designed for ongoing social media engagement.',
   },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'ai-ads',
+    id: 'video-production',
     number: '01',
-    title: 'AI Ads',
+    title: 'Video Production',
     summary:
-      'High-converting AI commercials and demo ads engineered to stop thumbs on Instagram Reels, TikTok, and paid social feeds without heavy studio overhead.',
-    deliverables: 'Scriptwriting · AI visual synthesis · Voiceover & sound mix',
-    featured: true,
-    iconName: 'sparkles',
-  },
-  {
-    id: 'video-reels',
-    number: '02',
-    title: 'Video Production & Reels',
-    summary:
-      'Scroll-stopping Instagram/TikTok reels and brand films crafted for hospitality groups, direct-to-consumer brands, and scaling startups.',
-    deliverables: '4K production · Dynamic pacing · Color grading & captions',
-    featured: true,
+      'Camera videos, drone footage, AI videos, reels, and promos produced end-to-end for businesses, hospitality brands, and international teams.',
+    deliverables: 'Camera videos · Drone footage · AI videos · Reels & promos',
     iconName: 'video',
   },
   {
-    id: 'social-posts',
-    number: '03',
-    title: 'Social Media Posts & Design',
+    id: 'graphic-design',
+    number: '02',
+    title: 'Graphic Design',
     summary:
-      'Consistent monthly creatives, product highlights, promotional carousels, and campaign visuals designed for crisp mobile legibility.',
-    deliverables: 'Feed posts · Story formats · Campaign templates',
-    iconName: 'layout',
-  },
-  {
-    id: 'branding-logo',
-    number: '04',
-    title: 'Branding & Logo',
-    summary:
-      'Complete visual identity, distinctive wordmarks, color systems, and brand guidelines built for ambitious businesses worldwide.',
-    deliverables: 'Primary logo · Color & type system · Brand guidelines',
+      'Distinctive logos, complete branding identities, and custom designs for shirts, mugs, packaging, and campaign visuals.',
+    deliverables: 'Logos · Branding · Designs for shirts, mugs & more',
     iconName: 'palette',
   },
   {
     id: 'printing',
-    number: '05',
+    number: '03',
     title: 'Printing',
     summary:
-      'Panaflex banners, custom apparel, shop boards, and print-ready packaging designed alongside your digital campaign launch.',
-    deliverables: 'Signage & panaflex · Custom shirts · Packaging files',
+      'Full-scale print production including panaflex in any size, acrylic boards, wall sheets, see-through sheets, and custom printed shirts.',
+    deliverables: 'Panaflex (any size) · Acrylic boards · Wall & see-through sheets · Shirts',
     iconName: 'printer',
   },
   {
-    id: 'web-app',
-    number: '06',
-    title: 'Web & App Development',
+    id: 'web-development',
+    number: '04',
+    title: 'Web Development',
     summary:
-      'Modern high-converting websites, digital storefronts, and business apps engineered for fast global loading and lead capture.',
-    deliverables: 'Responsive UI · Conversion funnels · Technical SEO setup',
+      'Fast, mobile-first websites, landing pages, and digital storefronts engineered for performance, clarity, and global conversion.',
+    deliverables: 'Business websites · Landing pages · E-commerce & web apps',
     iconName: 'globe',
+  },
+  {
+    id: 'game-development',
+    number: '05',
+    title: 'Game Development',
+    summary:
+      'Engaging 2D and 3D games, interactive brand experiences, and cross-platform builds crafted for mobile, web, and desktop.',
+    deliverables: '2D & 3D games · Interactive experiences · Cross-platform builds',
+    iconName: 'gamepad',
+  },
+  {
+    id: 'digital-marketing',
+    number: '06',
+    title: 'Digital Marketing',
+    summary:
+      'Consistent social media content creation, full account management, and audience growth campaigns tailored for global brands.',
+    deliverables: 'Social media content · Account management · Growth campaigns',
+    iconName: 'megaphone',
   },
 ];
 
 export const PACKAGES: PackageItem[] = [
   {
-    id: 'ai-ad-15',
-    name: 'AI Ad (Demo Video)',
+    id: 'promo-15',
+    name: 'Short Promo Video / Reel',
     duration: '15 seconds',
     scopeLabel: '48h Turnaround · Custom Quote',
-    summary: 'Quick product teaser or offer hook ready for Reels, Stories, and paid social testing.',
+    summary: 'Punchy product teaser or vertical promo hook ready for social feeds, stories, and campaigns.',
     deliverables: [
       '15-second vertical 9:16 export',
       'Hook headline & motion graphics',
@@ -231,23 +234,23 @@ export const PACKAGES: PackageItem[] = [
     ],
   },
   {
-    id: 'ai-ad-25',
-    name: 'Commercial AI Ad (Starter)',
+    id: 'commercial-25',
+    name: 'Commercial Spot (Starter)',
     duration: '25 seconds',
     scopeLabel: 'Conversion Spot · Custom Quote',
-    summary: 'Focused conversion ad highlighting your product features, value proposition, and call to action.',
+    summary: 'Focused commercial highlight covering your product features, brand value, and call to action.',
     deliverables: [
-      '25-second commercial AI sequence',
+      '25-second commercial video edit',
       'Scripted voiceover + captions',
       'Reels & TikTok safe margins',
     ],
   },
   {
-    id: 'ai-ad-40',
-    name: 'Commercial AI Ad (Growth)',
+    id: 'commercial-40',
+    name: 'Commercial Spot (Growth)',
     duration: '40 seconds',
-    scopeLabel: 'Full Ad Funnel · Custom Quote',
-    summary: 'Full narrative ad spot built for brand storytelling, product launches, and paid Meta or TikTok campaigns.',
+    scopeLabel: 'Full Campaign · Custom Quote',
+    summary: 'Full narrative commercial spot built for brand storytelling, launches, and global paid social campaigns.',
     deliverables: [
       '40-second multi-scene production',
       'Custom sound design & voiceover',
@@ -256,27 +259,27 @@ export const PACKAGES: PackageItem[] = [
     highlighted: true,
   },
   {
-    id: 'ai-ad-60',
-    name: 'Commercial AI Ad (Pro)',
+    id: 'commercial-60',
+    name: 'Brand Showcase Film (Pro)',
     duration: '1 minute',
     scopeLabel: 'Flagship Film · Custom Quote',
-    summary: 'Extended launch film for flagship openings, real estate showcases, and global SaaS or product explainers.',
+    summary: 'Extended launch film for flagship openings, real estate showcases, and international brand explainers.',
     deliverables: [
-      '60-second flagship AI commercial',
+      '60-second flagship production',
       'Full script & storyboard direction',
       'All aspect ratios for web & social',
     ],
   },
   {
     id: 'social-post',
-    name: 'Social Media Post Design',
-    duration: 'Campaign Creative',
+    name: 'Graphic Design & Print Kit',
+    duration: 'Design & Print',
     scopeLabel: 'On-Demand or Monthly · Custom Quote',
-    summary: 'Clean, brand-aligned graphic design for daily deals, product drops, or multi-slide carousels.',
+    summary: 'Brand-aligned graphic design for social campaigns, logos, shirts, mugs, panaflex, and acrylic signage.',
     deliverables: [
-      '1080x1350 feed + 1080x1920 story',
-      'Crisp mobile-first typography',
-      'Fast turnaround for active promos',
+      'Social feed & story creatives',
+      'Print-ready signage & apparel artwork',
+      'Fast turnaround for active launches',
     ],
   },
 ];
@@ -284,15 +287,16 @@ export const PACKAGES: PackageItem[] = [
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 'p-0',
-    title: 'JY Bites — Food & Lifestyle AI Ad',
-    client: 'Hospitality & Culinary',
-    location: 'Commercial AI Ad',
+    title: 'AI Commercial Ad — Food & Lifestyle',
+    client: 'Food & Hospitality',
+    location: 'Food & Hospitality',
     category: 'AI Ads',
     format: '9:16 Commercial AI Ad',
     duration: '0:15',
     isVideo: true,
     videoSrc: '/videos/jy-bites.mp4',
-    outcome: 'Scroll-stopping 15s food and lifestyle AI ad built for paid & organic reach',
+    outcome:
+      'High-impact short-form AI commercial crafted for food, beverage, and hospitality brands.',
     palette: {
       bg: '#161614',
       surface: '#24241F',
@@ -322,15 +326,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-1',
-    title: 'Turkey Study Visa Reel',
-    client: 'International Education',
-    location: 'Global Student Mobility',
+    title: 'International Admissions & Study Promo',
+    client: 'Education & Advisory',
+    location: 'Education & Advisory',
     category: 'Reels',
     format: '9:16 Vertical Campaign Reel',
     duration: '0:30',
     isVideo: true,
     videoSrc: '/videos/turkey-study-visa-ad.mp4',
-    outcome: 'Direct-response study-abroad reel engineered for student consultation leads',
+    outcome:
+      'Direct-response promotional reel engineered for international student recruitment campaigns.',
     palette: {
       bg: '#161614',
       surface: '#23231E',
@@ -340,8 +345,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     scenes: [
       {
         timecode: '00:00 – 00:10',
-        caption: 'Scroll-stopping scholarship & visa eligibility hook',
-        visualFocus: 'AI visual opener & kinetic typography',
+        caption: 'Scroll-stopping admissions & eligibility hook',
+        visualFocus: 'Visual opener & kinetic typography',
         accentTone: '#B7D400',
       },
       {
@@ -360,15 +365,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-2',
-    title: 'December 2024 Campaign Update Reel',
-    client: 'Brand & Milestone Recap',
-    location: 'Global Digital Campaign',
+    title: 'Brand Milestone & Campaign Update Reel',
+    client: 'Corporate & Brand Comms',
+    location: 'Corporate & Brand Comms',
     category: 'Reels',
     format: '9:16 Brand Update Reel',
     duration: '0:35',
     isVideo: true,
     videoSrc: '/videos/dec-2024-update.mp4',
-    outcome: 'Rhythmic campaign milestone reel crafted for ongoing social audience growth',
+    outcome:
+      'Dynamic progress and announcement reel designed for ongoing social media engagement.',
     palette: {
       bg: '#1A1917',
       surface: '#2A2824',
@@ -398,15 +404,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-3',
-    title: 'Danish University Admissions Reel',
-    client: 'Higher Education Marketing',
-    location: 'Global Admissions Funnel',
+    title: 'University Documentary & Campus Feature',
+    client: 'Higher Education',
+    location: 'Higher Education',
     category: 'Reels',
-    format: '9:16 Vertical Campus Reel',
+    format: '9:16 Institutional Feature',
     duration: '0:45',
     isVideo: true,
     videoSrc: '/videos/danish-university-v5.mp4',
-    outcome: 'High-impact admissions reel highlighting campus life, programs, and intake deadlines',
+    outcome:
+      'Documentary-style institutional video highlighting campus life, programs, and student experience.',
     palette: {
       bg: '#111111',
       surface: '#1F1F1F',
@@ -473,15 +480,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-5',
-    title: 'FJ View — Property & Site Reel',
-    client: 'Real Estate Showcase',
-    location: 'Luxury Property & Vista',
+    title: 'Real Estate & Architectural Showcase',
+    client: 'Real Estate & Architecture',
+    location: 'Real Estate & Architecture',
     category: 'Reels',
     format: '4K Vertical Showcase Reel',
     duration: '0:30',
     isVideo: true,
     videoSrc: '/videos/fj-view.mp4',
-    outcome: 'Panoramic property and architectural view reel tailored for buyer enquiries',
+    outcome:
+      'Panoramic property and architectural view reel tailored for buyer and investor enquiries.',
     palette: {
       bg: '#181A18',
       surface: '#252825',
@@ -548,15 +556,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'p-7',
-    title: 'Construction Progress 2.0 Reel',
-    client: 'Development & Engineering',
-    location: 'Commercial Real Estate',
+    title: 'Construction Progress & Site Update',
+    client: 'Construction & Infrastructure',
+    location: 'Construction & Infrastructure',
     category: 'Reels',
     format: 'Vertical Site Progress Reel',
     duration: '0:40',
     isVideo: true,
     videoSrc: '/videos/construction-progress-2.mp4',
-    outcome: 'Visual milestone documentation built to strengthen investor and buyer confidence',
+    outcome:
+      'Visual milestone and on-site development update built for real estate developers and contractors.',
     palette: {
       bg: '#15181C',
       surface: '#20252B',
@@ -630,10 +639,10 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Founder',
     business: 'Buns & Ember',
     location: 'Hospitality Group',
-    serviceUsed: '40s Commercial AI Ad + Menu Posts',
+    serviceUsed: '40s Commercial Video + Menu & Print Kit',
     metric: '+185% Direct Orders in 30 Days',
     quote:
-      'Before working with The Spoilers Media, our social posts got casual engagement but barely drove orders. Their 40-second AI commercial and matched menu creatives tripled our weekend enquiries within a month.',
+      'Before working with Spoilerz.Media, our social posts got casual engagement but barely drove orders. Their 40-second commercial reel and matched menu creatives tripled our weekend enquiries within a month.',
   },
   {
     id: 't-2',
@@ -641,7 +650,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Co-Owner',
     business: 'Kaghan Roastery',
     location: 'Specialty Coffee Brand',
-    serviceUsed: 'Brand Reels + Custom Apparel',
+    serviceUsed: 'Brand Reels + Custom Printed Apparel',
     metric: '3.4x Organic Reel Reach in 6 Weeks',
     quote:
       'We used to coordinate separately with a videographer, a graphic designer, and a print vendor. Moving everything to one studio saved us weeks of back-and-forth and gave our brand a unified look.',
@@ -652,10 +661,10 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Managing Partner',
     business: 'Al-Noor Optics',
     location: 'Retail & Optical Brand',
-    serviceUsed: 'Branding, Signage & Landing Page',
+    serviceUsed: 'Branding, Panaflex Signage & Website',
     metric: 'Complete Brand & Web Launch in 12 Days',
     quote:
-      'They understood our growth goals right away—from designing bold physical signage and packaging to building a fast mobile landing page wired straight to WhatsApp enquiries.',
+      'They understood our growth goals right away—from printing bold panaflex and acrylic signage to building a fast mobile website wired straight to WhatsApp enquiries.',
   },
 ];
 
@@ -672,20 +681,20 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: 'Concept & Advance',
     timing: '50% Advance',
     description:
-      'We lock your script, visual direction, and timeline, with 50% advance payment to begin production.',
+      'We lock your creative direction, deliverables, and timeline, with 50% advance payment to begin production.',
   },
   {
     number: '03',
     title: 'Production',
     timing: 'In-House',
     description:
-      'Shooting, AI generation, editing, and design execution—all under one roof with zero vendor delays.',
+      'Video shoots, graphic design, printing, web, game, and marketing execution—all under one roof with zero vendor delays.',
   },
   {
     number: '04',
     title: 'Delivery',
     timing: '50% On Completion',
     description:
-      'Final review, revisions, and 50% on completion with ready-to-post digital files or print-ready assets.',
+      'Final review, revisions, and 50% on completion with ready-to-launch digital files or commercial print delivery.',
   },
 ];

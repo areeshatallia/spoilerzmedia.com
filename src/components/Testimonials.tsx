@@ -19,7 +19,7 @@ export function Testimonials() {
           </div>
 
           <p className="text-sm sm:text-base text-[#111111]/70 max-w-sm">
-            Measured outcomes from businesses that switched to our one-window video, AI ad, and brand production workflow.
+            Measured outcomes from international clients that switched to our one-window video, graphic design, printing, and digital production workflow.
           </p>
         </div>
 

@@ -16,18 +16,18 @@ interface ContactSectionProps {
 }
 
 const SERVICE_OPTIONS = [
-  'AI Ad (Demo Video — 15 seconds)',
-  'Commercial AI Ad (Starter — 25 seconds)',
-  'Commercial AI Ad (Growth — 40 seconds)',
-  'Commercial AI Ad (Pro — 1 minute)',
-  'Social Media Post Design (Campaign Creative)',
-  'Combined Growth Package (Posts + Reels + AI Ads)',
-  'AI Ads',
-  'Video Production & Reels',
-  'Social Media Posts & Design',
-  'Branding & Logo',
-  'Printing (Panaflex, Shirts, Shop Boards)',
-  'Web & App Development',
+  'Video Production (Camera, Drone, AI, Reels & Promos)',
+  'Graphic Design (Logos, Branding, Shirts, Mugs & More)',
+  'Printing (Panaflex, Acrylic Boards, Wall & See-Through Sheets, Shirts)',
+  'Web Development',
+  'Game Development',
+  'Digital Marketing (Social Media Content & Management)',
+  'Short Promo Video / Reel (15 seconds)',
+  'Commercial Spot (Starter — 25 seconds)',
+  'Commercial Spot (Growth — 40 seconds)',
+  'Brand Showcase Film (Pro — 1 minute)',
+  'Graphic Design & Print Kit',
+  'Combined Growth Package (Video + Design + Print + Marketing)',
 ];
 
 interface FormValues {
@@ -107,7 +107,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
   const whatsAppSummaryUrl = submittedData
     ? buildWhatsAppUrl(
-        `Hi The Spoilers Media! New Project Enquiry:\nFull Name: ${submittedData.name}\nBusiness: ${submittedData.business}\nPhone/WhatsApp: ${submittedData.phone}\nService Interested In: ${submittedData.service}\nProject Message: ${submittedData.message || 'Please share next steps.'}`
+        `Hi Spoilerz.Media! New Project Enquiry:\nFull Name: ${submittedData.name}\nBusiness: ${submittedData.business}\nPhone/WhatsApp: ${submittedData.phone}\nService Interested In: ${submittedData.service}\nProject Message: ${submittedData.message || 'Please share next steps.'}`
       )
     : buildWhatsAppUrl();
 
@@ -377,7 +377,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
               <a
                 href={buildWhatsAppUrl(
-                  "Hi The Spoilers Media! I'm interested in your ads/content services."
+                  "Hi Spoilerz.Media! I'm interested in your creative and digital services."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -423,10 +423,10 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-base sm:text-lg text-[#F4F4EF]">
-                      Islamabad Studio HQ
+                      Based in Islamabad. Working Worldwide.
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#F4F4EF]/70 mt-0.5">
-                      Working Globally · Full-Service Creative Hub
+                    <p className="text-xs sm:text-sm text-[#F4F4EF]/75 mt-1">
+                      {AGENCY_CONTACT.fullAddress}
                     </p>
                   </div>
                 </div>
@@ -444,7 +444,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
               <div className="relative h-48 w-full bg-[#191916] border-t border-white/10">
                 <iframe
-                  title="The Spoilers Media — Office No. 123, J7 Building, MVHS D-17/2, Islamabad"
+                  title="Spoilerz.Media — J7 Mall, MVHS D-17, Islamabad, 46000, Pakistan"
                   src={AGENCY_CONTACT.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
