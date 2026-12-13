@@ -17,7 +17,7 @@ export function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <a href="#top" className="inline-block text-xl">
+            <a href="#top" className="inline-flex items-center" aria-label="Spoilerz.Media home">
               <BrandMark tone="dark" />
             </a>
             <p className="text-xs sm:text-sm text-[#F4F4EF]/65">

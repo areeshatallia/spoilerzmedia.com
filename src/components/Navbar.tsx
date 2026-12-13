@@ -38,8 +38,8 @@ export function Navbar() {
           {/* Zone 1: Single clean wordmark */}
           <a
             href="#top"
-            className="text-lg sm:text-xl leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B7D400] rounded-sm whitespace-nowrap shrink-0"
-            aria-label="thespoilerz.Media home"
+            className="inline-flex items-center leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B7D400] rounded-sm whitespace-nowrap shrink-0"
+            aria-label="Spoilerz.Media home"
           >
             <BrandMark tone="dark" />
           </a>
